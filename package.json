@@ -1,16 +1,17 @@
 {
   "name": "cocowiki-doc",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "cocowiki dev",
     "build": "cocowiki build",
-    "preview": "cocowiki preview"
+    "preview": "cocowiki preview",
+    "check": "cocowiki check"
   },
   "dependencies": {
-    "cocowiki": "^0.3.1",
-    "vitepress": "^1.6.4",
-    "vue": "^3.5.42"
-  }
+    "cocowiki": "^0.4.0",
+    "vue": "3.5.42"
+  },
+  "homepage": "https://wiki.coconi.dev"
 }

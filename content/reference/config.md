@@ -191,8 +191,8 @@ export default defineCocoWikiConfig({
   description: '人物、地点与事件记录',
   lang: 'zh-CN',
   base: '/',
-  logo: '/logo.png',
-  favicon: '/favicon.png',
+  logo: '/cocowiki.svg',
+  favicon: '/cocowiki.svg',
   navigation: [
     { text: '首页', link: '/' },
     {

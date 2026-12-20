@@ -11,7 +11,7 @@ contributors: [Mueo]
 
 # Markdown 与扩展
 
-CoCoWiki 兼容 VitePress 支持的标准 Markdown，并在其上加入少量适合资料站的语法。标题、列表、引用、表格、图片和代码块可以照常使用。
+CoCoWiki 使用 markdown-it 解析 Markdown，并提供词条链接、提示框等扩展。标题、列表、引用、表格、图片和代码块可以照常使用。
 
 ## 标题与目录
 

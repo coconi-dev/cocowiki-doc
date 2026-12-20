@@ -21,8 +21,8 @@ export default defineCocoWikiConfig({
   description: 'Mueo 的项目资料与使用记录',
   lang: 'zh-CN',
   base: '/',
-  logo: '/logo.png',
-  favicon: '/favicon.png'
+  logo: '/cocowiki.svg',
+  favicon: '/cocowiki.svg'
 })
 ```
 
@@ -43,15 +43,14 @@ lang: 'zh-CN'
 把文件放进 `public/`：
 
 ```text
-public/logo.png
-public/favicon.png
+public/cocowiki.svg
 ```
 
 然后配置：
 
 ```ts
-logo: '/logo.png',
-favicon: '/favicon.png'
+logo: '/cocowiki.svg',
+favicon: '/cocowiki.svg'
 ```
 
 如果没有单独填写 `favicon`，会尝试使用 `logo`；两者都未填写时使用默认 `/favicon.svg` 地址。
@@ -102,8 +101,8 @@ export default defineCocoWikiConfig({
   description: '人物、地点与事件记录',
   lang: 'zh-CN',
   base: '/',
-  logo: '/logo.png',
-  favicon: '/favicon.png',
+  logo: '/cocowiki.svg',
+  favicon: '/cocowiki.svg',
   search: { enabled: true },
   markdown: {
     spoiler: true,

@@ -11,14 +11,15 @@ contributors: [Mueo]
 
 # CLI 命令
 
-模板项目已经在 `package.json` 中准备好三个脚本：
+模板项目的 `package.json` 中包含四个脚本。
 
 ```json
 {
   "scripts": {
     "dev": "cocowiki dev",
     "build": "cocowiki build",
-    "preview": "cocowiki preview"
+    "preview": "cocowiki preview",
+    "check": "cocowiki check"
   }
 }
 ```
@@ -64,6 +65,10 @@ pnpm dev --host 0.0.0.0
 
 配置变化会串行重建服务。配置预检查失败时会输出原因并保留上一次可用预览；真正替换服务失败时会尝试恢复旧配置，监听本身保持有效。首次启动因配置或内容错误失败时，也会等待修复；已经加载的项目外配置依赖在校验前就会进入监听，只修正这个依赖即可触发重试。普通文档修改无需手动重启；更新依赖后应重新启动服务。
 
+## `cocowiki check`
+
+运行 `pnpm check` 检查站内链接、图片和署名。使用 `pnpm check --json` 可以输出机器可读的检查结果。
+
 ## `cocowiki build`
 
 生成生产环境静态文件：
@@ -82,7 +87,7 @@ pnpm build
 4. 生成静态搜索数据。
 5. 渲染 HTML 并打包客户端资源。
 
-开发服务运行期间也可以执行构建；开发、构建和静态预览分别使用 `.cocowiki/site`、`.cocowiki/build` 和 `.cocowiki/preview`，构建不会清空开发运行目录。
+开发期间也可以执行构建。开发服务和生产构建分别使用 `.cocowiki/site` 和 `.cocowiki/build`，预览直接读取输出目录。
 
 ## `cocowiki preview`
 

@@ -30,6 +30,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       # 安装项目使用的 pnpm 版本。
       - name: 安装 pnpm
@@ -52,9 +53,11 @@ jobs:
       - name: 安装依赖
         run: pnpm install --frozen-lockfile
 
-      # CoCoWiki 会将纯静态站点输出到 dist/。
-      - name: 构建站点
-        run: pnpm build
+      # 检查内容，并生成可部署的静态站点。
+      - name: 检查并构建站点
+        run: |
+          pnpm check
+          pnpm build
 
       # 上传 dist/，供后续部署任务发布。
       - name: 上传静态站点

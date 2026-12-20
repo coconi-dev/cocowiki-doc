@@ -81,7 +81,7 @@ public/images/map.webp
 ![世界地图](/images/map.webp)
 ```
 
-当站点配置了 `base` 时，Markdown 链接由 VitePress 处理；Vue 组件中建议使用 VitePress 的 `withBase()` 生成资源地址。
+当站点配置了 `base` 时，CoCoWiki 会为站内的 Markdown 根路径链接加上前缀。Vue 组件可从 `cocowiki/client` 导入 `withBase()` 生成资源地址。
 
 ## 自动生成目录
 
@@ -93,11 +93,11 @@ public/images/map.webp
 .cocowiki/
 ├─ site/       开发服务
 ├─ build/      生产构建
-├─ preview/    静态预览
+├─ ssr/        静态页面渲染入口
 └─ cache/      按运行模式隔离的缓存
 ```
 
-开发期间运行构建不会清空 `site/`。这些目录仍然只是自动生成的文件，部署时只发布 `dist/`。各运行目录的 `.vitepress/manifest.json` 记录源页面与生成文件的对应关系，用于清理已删除的内容；内容目录下的 `.vitepress/` 是保留路径。
+开发时可以同时构建站点。预览和部署只使用 `dist/`。开发和构建目录中的 `__cw/manifest.json` 记录源文件和生成页面的对应关系，请勿在内容目录下使用 `__cw/` 作为目录名。
 
 :::danger 不要把内容写进 `.cocowiki/`
 该目录可能在启动或配置变化时重新生成。长期内容只应写在 `content/`、`components/`、`data/` 和 `public/` 中。

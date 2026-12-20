@@ -116,7 +116,7 @@ import Chart from '../components/Chart.vue'
 <!-- @include: ../snippets/introduction.md -->
 ```
 
-被引用文件必须存在；区域和行范围继续使用 VitePress 的 include 语法。含脚本的可复用 Markdown 片段建议使用 `@components`、`@data` 别名。代码围栏中的导入示例不会被当作实际导入改写。
+被引用文件必须存在。可以在文件名后加上 `#region` 指定区域，或用 `{2,5}` 选取行范围。含脚本的可复用 Markdown 片段建议使用 `@components`、`@data` 别名。代码围栏中的导入示例不会被当作实际导入改写。
 
 ## 静态资源与 `base`
 
@@ -124,7 +124,7 @@ Vue 组件中需要引用 `public/` 资源时，使用 `withBase()`：
 
 ```vue
 <script setup lang="ts">
-import { withBase } from 'vitepress'
+import { withBase } from 'cocowiki/client'
 </script>
 
 <template>

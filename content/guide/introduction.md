@@ -4,14 +4,14 @@ order: 10
 description: 了解 CoCoWiki 的定位、适用场景与基本工作方式
 type: guide
 category: 开始使用
-tags: [CoCoWiki, 静态 Wiki, VitePress]
+tags: [CoCoWiki, 静态 Wiki, Vite, Vue]
 aliases: [CoCoWiki 是什么]
 contributors: [Mueo]
 ---
 
 # 认识 CoCoWiki
 
-CoCoWiki 是基于 VitePress 的轻量静态 Wiki 框架，适合设定集、游戏资料站、人物档案和项目知识库。本文档包含入门步骤、配置参考和可运行的页面示例。
+CoCoWiki 是基于 Vite 和 Vue 的轻量静态 Wiki 框架，适合设定集、游戏资料站、人物档案和项目知识库。本文档包含入门步骤、配置参考和可运行的页面示例。
 
 你可以先用 Markdown 写资料，需要筛选、图表或复杂展示时，再加入 Vue 组件。构建结果是静态文件，无需数据库或 Node.js 服务端。
 
@@ -27,11 +27,11 @@ CoCoWiki 是基于 VitePress 的轻量静态 Wiki 框架，适合设定集、游
 
 页面标题、分类、标签和别名写在 Frontmatter 中。CoCoWiki 扫描这些字段与正文，生成搜索、归档和贡献统计。访问者既可以搜索独立词条，也可以通过 `order` 按设定的顺序阅读文档。
 
-## 与 VitePress 的关系
+## 站点如何工作
 
-Markdown 渲染、Vue 支持、路由和静态构建来自 VitePress。CoCoWiki 在此基础上提供资料站默认主题、全文搜索、归档、贡献者页面、组件自动注册，以及统一的项目约定与 CLI。
+开发时，Vite 在本地提供预览。保存词条后，页面和搜索数据会自动更新。
 
-如果你希望直接维护 VitePress 的配置与主题，可以使用 VitePress；如果希望从内容目录和一份站点配置开始，CoCoWiki 提供了已经组合好的默认方案。
+构建时，CoCoWiki 为每个页面生成 HTML，并把搜索索引和页面资源写入 `dist/`。本站 [wiki.coconi.dev](https://wiki.coconi.dev) 就是用这套方式构建的。
 
 ## 三种页面形式
 

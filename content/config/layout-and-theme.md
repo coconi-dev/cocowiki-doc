@@ -55,9 +55,9 @@ sidebar: light
 
 ## 默认外观与动效
 
-默认主题包含半透明导航与搜索控件、首页动态曲线和紧凑贡献者名片。页面切换以短暂淡入为主，列表有轻微错峰出现，按钮和卡片提供按压、悬停反馈；正文不做逐段滚动入场。
+默认主题使用蓝色强调链接和操作按钮。首页有纸飞机和翻页动效，文章页以阅读为主。
 
-动效遵循系统的“减少动态效果”，透明控件遵循“减少透明度”。若希望所有访客都看到静态背景，可在自定义 CSS 中隐藏 `.cw-home-flow`。没有独立的 `motion` 或 `glass` 配置字段。
+动效遵循系统的“减少动态效果”设置。要为所有读者隐藏首页动效，可在自定义 CSS 中隐藏 `.cw-home-flow`。
 
 ## Light、Dark 与 System
 
@@ -75,12 +75,12 @@ sidebar: light
 
 ```css
 :root {
-  --cw-accent: #7657d6;
+  --cw-accent: #0066cc;
   --cw-radius: 14px;
 }
 
 .dark {
-  --cw-accent: #a995ff;
+  --cw-accent: #2997ff;
 }
 ```
 
@@ -139,13 +139,13 @@ theme: {
 | `PageFooter` | `showLastUpdated?: boolean` | 无 |
 | `SearchOverlay` | 无 | `close`：请求关闭搜索浮层 |
 
-其余覆盖点没有约定 props 或事件，所有覆盖点均无命名插槽。可通过 VitePress 的 `useData()`、`useRoute()` 读取页面状态；覆盖搜索浮层时，需要处理焦点、键盘和页面滚动恢复。
+其余覆盖点没有约定 props 或事件，所有覆盖点均无命名插槽。可从 `cocowiki/client` 导入 `useData()` 和 `useRoute()` 读取页面状态。覆盖搜索浮层时，需要处理焦点、键盘和页面滚动恢复。
 
 默认组件可以从 `cocowiki/theme/components` 导入复用，默认布局以 `CocoWikiLayout` 从 `cocowiki/theme` 导出。
 
 ## 使用完整主题入口
 
-如果确实需要完全接管 VitePress 主题，可以指定入口：
+要自行管理整个页面布局，可以指定主题入口。
 
 ```ts
 theme: {
@@ -153,5 +153,5 @@ theme: {
 }
 ```
 
-完整主题入口需要导出 VitePress `Theme` 对象。此方式会取代默认主题，适合已经熟悉 Vue 与 VitePress 主题结构的站点；普通视觉调整优先使用 `styles` 和 `components`。
+主题入口默认导出一个包含 `Layout` 组件和可选 `enhanceApp` 函数的对象。类型 `Theme` 从 `cocowiki/client` 导入。只调整局部外观时，可以直接使用 `styles` 和 `components`。
 

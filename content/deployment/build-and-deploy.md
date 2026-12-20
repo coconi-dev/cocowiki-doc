@@ -23,13 +23,15 @@ pnpm build
 dist/
 ├─ index.html
 ├─ 404.html
+├─ content-directory.json
 ├─ search-index.json
+├─ search-index.<hash>.json
 ├─ assets/
 ├─ archive.html
 └─ ...
 ```
 
-部署不需要 Node.js 服务端。只要托管平台能够发布静态目录即可。
+上传整个 `dist/` 目录，保留 `assets/cocowiki-licenses.txt` 中的开源许可声明。站点可直接部署到静态托管平台。
 
 ## 本地检查构建结果
 

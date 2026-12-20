@@ -1,13 +1,13 @@
 import { defineCocoWikiConfig } from 'cocowiki'
 
 export default defineCocoWikiConfig({
-  title: 'CoCoWiki 文档',
+  title: 'CoCoWiki',
   description: 'CoCoWiki 的使用指南、配置参考与页面示例。',
   lang: 'zh-CN',
   // 部署到子目录时可改为 '/my-wiki/'，根目录部署保持 '/'。
   base: '/',
-  logo: '/cocowiki-logo.png',
-  favicon: '/favicon.png',
+  logo: '/cocowiki.svg',
+  favicon: '/cocowiki.svg',
   navigation: [
     { text: '首页', link: '/' },
     {
@@ -50,7 +50,8 @@ export default defineCocoWikiConfig({
         { text: 'CLI 命令', link: '/reference/cli' },
         { text: '构建与部署', link: '/deployment/build-and-deploy' }
       ]
-    }
+    },
+    { text: 'GitHub', link: 'https://github.com/coconi-dev/cocowiki' }
   ],
   search: { enabled: true },
   markdown: { spoiler: true, wikiLink: true },
